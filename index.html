@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificate Verification - Datavalley</title>
+    <!-- Tailwind Engine -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background: linear-gradient(180deg, #0d2142 0%, #060b13 100%);
+            min-height: 100vh;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        .custom-card {
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center min-h-screen p-5 text-white relative">
+
+    <!-- Go Back Button -->
+    <button onclick="window.history.back()" class="absolute top-5 right-5 bg-[#ffcc00] text-black font-bold px-3 py-1 rounded text-xs tracking-wide shadow-md hover:bg-[#e6b800] transition-colors">
+        – Go Back
+    </button>
+
+    <!-- Content Wrapper -->
+    <div class="w-full max-w-sm flex flex-col items-center mt-8">
+        
+        <!-- Datavalley Custom Branding Logo -->
+        <div class="flex items-center space-x-2 mb-8">
+            <div class="tracking-widest font-black text-lg uppercase">
+                DATAVALL<span class="text-[#e31e24]">E</span>Y
+            </div>
+        </div>
+
+        <!-- Main Inner Frame Card Container -->
+        <div class="custom-card w-full rounded-xl p-5 flex flex-col items-center shadow-2xl">
+            
+            <h2 class="text-[#e31e24] text-lg font-bold tracking-wider mb-4">Certificate Details</h2>
+            
+            <!-- Information Grid Layout Blocks -->
+            <div class="space-y-2.5 w-full text-center text-[13px] tracking-wide">
+                <div>
+                    <p class="text-[#ffcc00] text-[11px] uppercase font-semibold">Awarded to:</p>
+                    <p class="text-lg font-extrabold text-white uppercase tracking-wider mt-0.5">ALLA NAGA RAVINDRA</p>
+                </div>
+
+                <div class="pt-1.5">
+                    <p class="text-white font-medium"><span class="text-[#ffcc00] font-semibold">Course:</span> AI Automation & Agent Engineering</p>
+                </div>
+
+                <div>
+                    <p class="text-white font-medium"><span class="text-[#ffcc00] font-semibold">Branch:</span> Computer Science & Engineering (AI & ML)</p>
+                </div>
+
+                <div>
+                    <p class="text-white font-medium"><span class="text-[#ffcc00] font-semibold">College:</span> Narasaraopeta Engineering College</p>
+                </div>
+
+                <div>
+                    <p class="text-white font-medium"><span class="text-[#ffcc00] font-semibold">University:</span> JNTUK</p>
+                </div>
+
+                <div>
+                    <p class="text-white font-medium"><span class="text-[#ffcc00] font-semibold">Duration:</span> 360 Hours</p>
+                </div>
+
+                <div>
+                    <p class="text-white font-medium"><span class="text-[#ffcc00] font-semibold">Issued Date:</span> 29-06-2026</p>
+                </div>
+
+                <div class="pb-3">
+                    <p class="text-white font-medium"><span class="text-[#ffcc00] font-semibold">Certificate ID:</span> DV-b5c1923d</p>
+                </div>
+            </div>
+
+            <!-- Scanner Embedded Core Frame Action Block -->
+            <div class="w-full border-t border-gray-700/60 pt-4 mt-2 flex flex-col items-center">
+                <p class="text-[#ffcc00] text-[11px] font-semibold mb-2 self-start pl-2">Scan QR Code:</p>
+                
+                <div class="flex items-center justify-between w-full px-2 gap-4">
+                    <!-- Standard Embedded QR API Matrix Structure Box -->
+                    <div class="bg-white p-1 rounded shadow-md flex-shrink-0">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=80x80&data=https://datavalley-certificate.vercel.app/certificate-details/DV-b5c1923d" alt="Verification Target Matrix" class="w-[80px] h-[80px]">
+                    </div>
+
+                    <!-- Layout Interactive Operations Action Side Controls -->
+                    <div class="flex flex-col gap-2 w-full">
+                        <button onclick="openCertificateModal()" class="bg-[#00c853] hover:bg-[#00a844] text-white text-[11px] font-bold py-2 px-3 rounded flex items-center justify-center transition-all shadow-sm">
+                            📄 View Certificate
+                        </button>
+                        <button onclick="downloadCertificate()" class="bg-[#2979ff] hover:bg-[#256ae8] text-white text-[11px] font-bold py-2 px-3 rounded flex items-center justify-center transition-all shadow-sm">
+                            ⬇ Download PDF
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Image Viewer Modal Popup Panel (Hidden by default) -->
+    <div id="certModal" class="fixed inset-0 bg-black/80 backdrop-blur-md hidden items-center justify-center p-4 z-50">
+        <div class="relative max-w-3xl w-full flex flex-col items-center">
+            <button onclick="closeCertificateModal()" class="absolute -top-10 right-0 text-white font-bold bg-red-600 px-3 py-1 rounded text-sm hover:bg-red-700">
+                Close ✕
+            </button>
+            <img id="modalImage" src="" alt="Datavalley Certificate" class="max-h-[85vh] object-contain rounded shadow-2xl border border-white/10">
+        </div>
+    </div>
+
+    <!-- Script Operations Layer -->
+    <script>
+        // Replace this path string with your actual uploaded image URL or file path location 
+        const certificateSourceURL = 'watermarked_img_1919238780387794761.png';
+
+        // 1. Opens the pop-up modal view wrapper cleanly
+        function openCertificateModal() {
+            const modal = document.getElementById('certModal');
+            const img = document.getElementById('modalImage');
+            img.src = certificateSourceURL;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        // 2. Closes the pop-up modal view wrapper cleanly
+        function closeCertificateModal() {
+            const modal = document.getElementById('certModal');
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+        }
+
+        // 3. Handles direct download action seamlessly
+        function downloadCertificate() {
+            const downloadLink = document.createElement('a');
+            downloadLink.href = certificateSourceURL;
+            // Sets custom filename target download trigger
+            downloadLink.download = 'Datavalley_Internship_Certificate_ALLA_NAGA_RAVINDRA.png';
+            document.body.appendChild(downloadLink);
+            downloadLink.click();
+            document.body.removeChild(downloadLink);
+        }
+    </script>
+</body>
+</html>
